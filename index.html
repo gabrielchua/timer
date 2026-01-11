@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presentation Timer</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Stage Timer</p>
+            <h1>Presentation Timer</h1>
+          </div>
+        </div>
+        <div class="session-info" aria-live="polite">
+          <p class="label">Session duration</p>
+          <p class="session-value" id="sessionValue">05:00</p>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="panel config">
+          <div class="panel-header">
+            <h2>Set duration</h2>
+            <p>Minutes and seconds are stored for this session.</p>
+          </div>
+          <form id="durationForm" class="duration-form" novalidate>
+            <label class="time-field" for="minutesInput">
+              <span>Minutes</span>
+              <input
+                id="minutesInput"
+                name="minutes"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="05"
+                required
+              />
+            </label>
+            <label class="time-field" for="secondsInput">
+              <span>Seconds</span>
+              <input
+                id="secondsInput"
+                name="seconds"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="59"
+                step="1"
+                placeholder="00"
+                required
+              />
+            </label>
+            <button class="primary" type="submit">Save duration</button>
+          </form>
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          <p class="status-note" id="statusNote">Ready to set the session length.</p>
+          <div class="panel-divider" role="presentation"></div>
+          <div class="alert-settings">
+            <div class="panel-header">
+              <h3>Alert settings</h3>
+              <p>Set the warning threshold and keep sound cues enabled.</p>
+            </div>
+            <form id="alertForm" class="alert-form" novalidate>
+              <label class="time-field" for="warningMinutesInput">
+                <span>Warning minutes</span>
+                <input
+                  id="warningMinutesInput"
+                  name="warningMinutes"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="01"
+                  required
+                />
+              </label>
+              <label class="time-field" for="warningSecondsInput">
+                <span>Warning seconds</span>
+                <input
+                  id="warningSecondsInput"
+                  name="warningSeconds"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="59"
+                  step="1"
+                  placeholder="00"
+                  required
+                />
+              </label>
+              <button class="secondary" type="submit">Save warning threshold</button>
+            </form>
+            <p class="form-error" id="alertError" role="alert" aria-live="polite"></p>
+            <p class="status-note" id="alertNote">Warning plays at 01:00 remaining.</p>
+          </div>
+        </section>
+
+        <section class="panel stage" id="stagePanel">
+          <div class="stage-header">
+            <p class="label">Live countdown</p>
+            <div class="stage-actions">
+              <button class="stage-action" type="button" id="publicViewButton">
+                Open public view
+              </button>
+              <button class="stage-action" type="button" id="fullscreenButton" aria-pressed="false">
+                Enter full screen
+              </button>
+            </div>
+          </div>
+          <div class="timer-display" id="countdownDisplay" aria-live="polite">
+            05:00
+          </div>
+          <div class="alert-banner" id="alertBanner" role="status" aria-live="polite"></div>
+          <div class="control-panel" role="group" aria-label="Timer controls">
+            <div class="control-row">
+              <button class="control-button control-primary" type="button" id="startButton">
+                Start
+              </button>
+              <button class="control-button control-secondary" type="button" id="pauseButton" disabled>
+                Pause
+              </button>
+              <button class="control-button control-ghost" type="button" id="resetButton" disabled>
+                Reset
+              </button>
+            </div>
+            <div class="reset-confirmation" id="resetConfirm" role="alert" aria-live="polite" hidden>
+              <p>Timer is running. Reset to the session duration?</p>
+              <div class="reset-actions">
+                <button class="control-button control-primary" type="button" id="confirmResetButton">
+                  Confirm reset
+                </button>
+                <button class="control-button control-ghost" type="button" id="cancelResetButton">
+                  Keep running
+                </button>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <button class="control-button control-ghost" type="button" id="muteToggle" aria-pressed="false">
+                Sound on
+              </button>
+              <span class="toggle-status" id="soundStatus">Alerts audible.</span>
+            </div>
+            <p class="control-status" id="controlStatus">Ready to start.</p>
+          </div>
+          <div class="stage-footer">
+            <span class="pill" id="viewPill">Presenter view</span>
+            <span class="hint">Use start, pause, and reset (press R) during live demos.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/app.js" defer></script>
+  </body>
+</html>
